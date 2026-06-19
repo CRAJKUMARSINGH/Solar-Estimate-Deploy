@@ -1,36 +1,52 @@
-# [Project name]
+# Solar Estimate Pro
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+A bilingual (English + Hindi) solar power plant cost estimator for Udaipur, Rajasthan. Shows 3 kW quotes from Adani, Tata Power Solar, and Generic/Local vendors across On-Grid, Off-Grid, and Hybrid system modes, with PM Surya Ghar subsidy breakdown, print/PDF export, and WhatsApp/email sharing.
 
 ## Run & Operate
 
-- `pnpm --filter @workspace/api-server run dev` — run the API server (port 5000)
-- `pnpm run typecheck` — full typecheck across all packages
-- `pnpm run build` — typecheck + build all packages
-- `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from the OpenAPI spec
-- `pnpm --filter @workspace/db run push` — push DB schema changes (dev only)
-- Required env: `DATABASE_URL` — Postgres connection string
+- `pnpm --filter @workspace/solar-estimator run dev` — start the frontend dev server (uses PORT env or defaults to 3000)
+- `pnpm --filter @workspace/solar-estimator run build` — production build → `artifacts/solar-estimator/dist/public`
+- `pnpm --filter @workspace/solar-estimator run typecheck` — TypeScript check
 
 ## Stack
 
 - pnpm workspaces, Node.js 24, TypeScript 5.9
-- API: Express 5
-- DB: PostgreSQL + Drizzle ORM
-- Validation: Zod (`zod/v4`), `drizzle-zod`
-- API codegen: Orval (from OpenAPI spec)
-- Build: esbuild (CJS bundle)
+- Frontend: React 18 + Vite 7, Tailwind CSS v4, shadcn/ui components
+- Charts: Recharts
+- Animation: Framer Motion
+- Icons: Lucide React + react-icons (SiWhatsapp)
+- Routing: Wouter
 
 ## Where things live
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+```
+artifacts/solar-estimator/
+  src/
+    data/estimates.ts        ← all 9 vendor/mode estimates (source of truth)
+    pages/Estimator.tsx      ← main app component (756 lines)
+    pages/not-found.tsx      ← 404 page
+    App.tsx                  ← root component, Wouter router
+    index.css                ← Tailwind + CSS variables (solar amber theme)
+  vite.config.ts             ← PORT optional (fallback 3000) for Netlify
+netlify.toml                 ← Netlify build config (root of workspace)
+```
 
 ## Architecture decisions
 
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
+- **Purely static / no backend** — all estimate data lives in `src/data/estimates.ts`. No API, no database.
+- **vite.config.ts PORT is optional** — throws in Replit (PORT is injected by workflow), but falls back to 3000 for Netlify `netlify build` without env vars.
+- **netlify.toml** uses `pnpm --filter @workspace/solar-estimator run build`; publish dir is `artifacts/solar-estimator/dist/public`; SPA redirect `/* → /index.html`.
+- **No `@workspace/api-client-react` dep** — removed from `package.json` and `tsconfig.json` references since this app has no API.
 
 ## Product
 
-_Describe the high-level user-facing capabilities of this app once they exist._
+- 9 estimates total (3 vendors × 3 system modes)
+- Bilingual display: English + Hindi throughout
+- PM Surya Ghar Muft Bijli Yojana subsidy panel (₹78,000 for On-Grid & Hybrid only)
+- Bar charts comparing vendor costs (Recharts)
+- Print/PDF export with a clean A4 print view
+- WhatsApp share via `wa.me` deep link
+- Email share via `mailto:` with pre-filled subject/body
 
 ## User preferences
 
@@ -38,7 +54,8 @@ _Populate as you build — explicit user instructions worth remembering across s
 
 ## Gotchas
 
-_Populate as you build — sharp edges, "always run X before Y" rules._
+- `BASE_PATH` env var must be `/` for Netlify (set in `netlify.toml [build.environment]`).
+- Re-run `pnpm install` after editing `package.json` so the lockfile stays consistent.
 
 ## Pointers
 
