@@ -29,7 +29,7 @@ interface HeaderProps {
 
 export function LetterheadHeader({ quoteNumber, date, title, titleHi }: HeaderProps) {
   return (
-    <div style={{ background: GRADIENT }} className="text-white px-8 py-5">
+    <div style={{ background: GRADIENT, WebkitPrintColorAdjust: "exact", printColorAdjust: "exact" }} className="text-white px-8 py-5">
       <div className="flex items-start justify-between gap-4">
         <div className="flex-1">
           <div className="flex items-center gap-3 mb-2">
@@ -69,7 +69,7 @@ export function LetterheadHeader({ quoteNumber, date, title, titleHi }: HeaderPr
 
 export function LetterheadFooter() {
   return (
-    <div style={{ background: GRADIENT }} className="text-white text-center py-3 text-xs">
+    <div style={{ background: GRADIENT, WebkitPrintColorAdjust: "exact", printColorAdjust: "exact" }} className="text-white text-center py-3 text-xs">
       <p className="font-semibold">{COMPANY.name} | {COMPANY.nameHi}</p>
       <p className="text-orange-100 mt-0.5">{COMPANY.address1}, {COMPANY.address2} &nbsp;|&nbsp; GST: {COMPANY.gst} &nbsp;|&nbsp; LLPIN: {COMPANY.llpin}</p>
       <p className="text-orange-200 mt-0.5">{COMPANY.email} &nbsp;|&nbsp; Vishal: {COMPANY.vishal} &nbsp;|&nbsp; Prince: {COMPANY.prince}</p>
