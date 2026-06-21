@@ -1,5 +1,5 @@
 [build]
-  command   = "npm install -g pnpm@9 && pnpm install --no-frozen-lockfile && pnpm --filter @workspace/solar-estimator run build"
+  command   = "npm install -g pnpm@9 --force && pnpm install --no-frozen-lockfile && pnpm --filter @workspace/solar-estimator run build"
   publish   = "artifacts/solar-estimator/dist/public"
 
 [build.environment]
